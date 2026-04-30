@@ -1,0 +1,36 @@
+# Node
+node_modules/
+dist/
+build/
+*.local
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+# uv
+.uv-cache/
+# Env files & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+# Azure
+.azure/
+# IDE / OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+.idea/
+.DS_Store
+Thumbs.db
+# Logs
+*.log
+npm-debug.log*

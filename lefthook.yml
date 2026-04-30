@@ -1,0 +1,35 @@
+pre-commit:
+  parallel: true
+  commands:
+    frontend-prettier:
+      root: "frontend/"
+      glob: "*.{ts,tsx,js,jsx,json,jsonc,css,md}"
+      run: npx prettier --check {staged_files}
+    frontend-eslint:
+      root: "frontend/"
+      glob: "*.{ts,tsx}"
+      run: npx eslint {staged_files}
+    backend-ruff-lint:
+      root: "backend/"
+      glob: "*.py"
+      run: uv run ruff check {staged_files}
+    backend-ruff-format:
+      root: "backend/"
+      glob: "*.py"
+      run: uv run ruff format --check {staged_files}
+
+pre-push:
+  parallel: true
+  commands:
+    frontend-typecheck:
+      root: "frontend/"
+      run: npx tsc --noEmit
+    frontend-tests:
+      root: "frontend/"
+      run: npm run test:run
+    backend-typecheck:
+      root: "backend/"
+      run: uv run pyright
+    backend-tests:
+      root: "backend/"
+      run: uv run pytest
